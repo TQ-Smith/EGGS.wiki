@@ -54,24 +54,6 @@ OPTIONS:
 
 The **examples/** directory contains three files: , **neutral.vcf.gz**, and **neutral.ms.gz**. **neutral.vcf.gz** is the first replicate from **neutral.ms.gz**, which contains 10 replicates of 200 haploid individuals simulated under neutral conditions.
 
-### Unphase Genotypes
-
-```
-./eggs -u < neutral.vcf.gz > unphased.vcf.gz
-```
-
-### Unpolarize Genotypes
-
-```
-./eggs -p < neutral.vcf.gz > unpolarized.vcf.gz
-```
-
-### Pseudohaploidize Genotypes
-
-```
-./eggs -s < neutral.vcf.gz > pseudohap.vcf.gz
-```
-
 ### Missingness
 
 The three methods for introducing missing data are mutually exclusive with each other.
