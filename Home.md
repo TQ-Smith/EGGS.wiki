@@ -30,9 +30,9 @@ The Pennsylvania State University
 
 Usage: eggs [OPTIONS]
 
-Reads from stdin and write to stdout unless -o is provided.
+Reads from stdin, and unless -o is provided, writes to stdout.
 OPTIONS:
-    -h,--help                       Print help.
+    -h,--help                       Print help and exit.
     -u,--unphase                    Left and right genotypes are swapped with a probability of 0.5
     -p,--unpolarize                 Biallelic site alleles swapped with a probability of 0.5
     -s,--pseudohap                  Pseudohaploidize all samples. Automatically removes phase.
@@ -42,8 +42,17 @@ OPTIONS:
                                         values as "mu,sigma". Defines beta dsitribution for missingness.
     -r,--random     VCF             Calculates proportion of missing samples per site from VCF and uses that
                                         distribution to randomly introduce missing genotypes.
-    -l,--length     INT             Only used with ms-style input. Sets length of segments in base-pairs.
-                                        Default 1,000,000 base-pairs.
+    -d,--deamin     STR             Two comma-seperated proportions "prob1,prob2" where prob1 is the probability
+                                        the site is a transition and prob2 is the probability of deamination.
+    -l,--length     INT             Only used with ms-style input. Sets length of segment in base-pairs.
+                                        Default 1,000,000 base-pairs if not provided or invalid.
+    -a,--hap                        Only used with ms-style input/output. Treat each diploid as only one lineage.
+                                        For ms-style output, non-missing allele is used.
+    -x,--ms                         Output ms-style replicates. Cannot use missing data options.
+                                        If a genotype is missing, then the ancestral is used. If multiallelic VCF site,
+                                        then any alternative alleles are treated as derived.
+    -v,--verbose                    Print summary statistics for missingness at the individual and locus level.
+                                        Ignore other options. Only used with VCF input.
 ```
 
 ## Functionality
@@ -53,66 +62,73 @@ OPTIONS:
 ### Example Data
 
 The **examples/** directory contains three files: **missing.vcf.gz**, **neutral.vcf.gz**, and **neutral.ms.gz**. **missing.vcf.gz**
-contains genotypes with missing data. **neutral.vcf.gz** is a segment shorter than **missing.vcf.gz**. **neutral.ms.gz** contains 10 replicates of 200 haploid individuals in ms formatting.
+contains missing genotypes. **neutral.vcf.gz** is a segment without missing genotypes. **neutral.ms.gz** contains 10 replicates of 200 haploid individuals in ms formatting.
 
-### Missingness
+### Examples
 
-The three methods for introducing missing data are mutually exclusive with each other.
+We now display the functionality of EGGS with examples.
 
-#### Preserve Dispersal 
-
-To introduce missing data using EGGS's method:
-
+#### Unphase Genotypes
 ```
-./eggs -m missing.vcf.gz < neutral.vcf.gz
+eggs -u < neutral.vcf.gz
 ```
 
-#### Beta-Distribution 
-
-To introduce missing data randomly:
-
+#### Unpolarize Genotypes
 ```
-./eggs -b missing.vcf.gz < neutral.vcf.gz
-```
-or equivalently
-```
-./eggs -b 0.720220,0.281234 < neutral.vcf.gz
+eggs -p < neutral.vcf.gz
 ```
 
-#### Empirical Distribution
-
-To introduce missing data with random dispersal from the distribution in a VCF file:
-
+#### Pseudohaploidize
 ```
-./eggs -r missing.vcf.gz < neutral.vcf.gz
+eggs -s < neutral.vcf.gz
 ```
 
-### MS-Style Input
-
-**EGGS** splits ms-replicates to separate VCF files.
-
+#### Deamination
 ```
-./eggs -o neutral < neutral.ms.gz
+eggs -d 0.7,0.05 < neutral.vcf.gz
 ```
 
-Creates **neutral_rep1.vcf.gz**, **neutral_rep2.vcf.gz**, ..., **neutral_rep10.vcf.gz**.
-
-### Visualize Missingness
-
-Visualize the dispersal of missing data:
-
+#### Missingness Statistics
 ```
-Rscript plotMissing.R bar missing.vcf.gz 
+eggs -v < missing.vcf.gz
 ```
 
-![image](https://github.com/user-attachments/assets/2b832d09-b922-4e1e-b8c2-ca15dcfc0837)
-
-Visualize the distribution of missing data:
-
+#### Split Lineages
 ```
-Rscript plotMissing.R his missing.vcf.gz
+eggs -a < neutral.vcf.gz
+```
+or
+```
+eggs -a < neutral.ms.gz
 ```
 
-![image](https://github.com/user-attachments/assets/704e08c2-8d85-43af-b4ed-2db20a439e33)
+#### Convert to MS-style output
+```
+eggs -x < neutral.vcf.gz
+```
+
+#### Random Missing Genotypes
+```
+eggs -r missing.vcf.gz < neutral.vcf.gz
+```
+
+#### Beta Distribution Missing Genotypes
+```
+eggs -b missing.vcf.gz < neutral.vcf.gz
+```
+or
+```
+eggs -b 0.1,0.2 < neutral.vcf.gz
+```
+
+#### Dispersal and Distribution (EGGS's Method)
+```
+eggs -m missing.vcf.gz < neutral.vcf.gz
+```
+
+#### Make Replicates Look Like aDNA
+```
+eggs -b 0.1,0.2 -u -p -d 0.7,0.05 -s < neutral.ms.gz
+```
 
 ## Citation
