@@ -22,7 +22,7 @@ The compiled executable will be in the **bin/** directory.
 
 ```
 EGGS v1.0
-------------------
+---------
 
 Written by T. Quinn Smith
 Principal Investigator: Zachary A. Szpiech
@@ -46,8 +46,8 @@ OPTIONS:
                                         the site is a transition and prob2 is the probability of deamination.
     -l,--length     INT             Only used with ms-style input. Sets length of segment in base-pairs.
                                         Default 1,000,000 base-pairs if not provided or invalid.
-    -a,--hap                        Only used with ms-style input/output. Treat each diploid as only one lineage.
-                                        For ms-style output, non-missing allele is used.
+    -a,--hap                        For VCF input, split diploid to seperate samples.
+                                        Cannot use with -x option.
     -x,--ms                         Output ms-style replicates. Cannot use missing data options.
                                         If a genotype is missing, then the ancestral is used. If multiallelic VCF site,
                                         then any alternative alleles are treated as derived.
