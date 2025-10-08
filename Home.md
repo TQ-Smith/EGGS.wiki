@@ -33,6 +33,9 @@ Usage: eggs [OPTIONS]
 Reads from stdin, and unless -o is provided, writes to stdout.
 OPTIONS:
     -h,--help                       Print help and exit.
+    -e,--eigenstrat GENO,SNP,IND    Ignores all other options except -o. Reads in EIGENSTRAT/ANCESTRYMAP files
+                                        and outputs VCF equivalent. Assumes all sites have REF and ALT alleles.
+                                        No hash checking is performed as in ADMIXTOOLS.
     -u,--unphase                    Left and right genotypes are swapped with a probability of 0.5
     -p,--unpolarize                 Biallelic site alleles swapped with a probability of 0.5
     -s,--pseudohap                  Pseudohaploidize all samples. Automatically removes phase.
@@ -67,6 +70,13 @@ contains missing genotypes. **neutral.vcf.gz** is a segment without missing geno
 ### Examples
 
 We now display the functionality of EGGS with examples.
+
+#### Convert EIGENSTRAT to VCF
+```
+eggs -e 1240k_public.geno,1240k_public.snp,1240k_public.ind > 1240k.vcf.gz
+```
+
+**NOTE:** For larger EIGENSTRAT files, such as 1240k, this command will take ~45min to complete since EGGS is single threaded.
 
 #### Unphase Genotypes
 ```
