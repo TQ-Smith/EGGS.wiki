@@ -71,7 +71,7 @@ contains missing genotypes. **neutral.vcf.gz** is a segment without missing geno
 
 We now display the functionality of EGGS with examples.
 
-#### Convert EIGENSTRAT to VCF
+#### Convert EIGENSTRAT/ANCESTRYMAP to VCF
 ```
 eggs -e 1240k_public.geno,1240k_public.snp,1240k_public.ind > 1240k.vcf.gz
 ```
