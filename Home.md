@@ -73,7 +73,7 @@ We now display the functionality of EGGS with examples.
 
 #### Convert EIGENSTRAT/ANCESTRYMAP to VCF
 ```
-eggs -e 1240k_public.geno,1240k_public.snp,1240k_public.ind > 1240k.vcf.gz
+eggs -e 1240k_public.geno,1240k_public.snp,1240k_public.ind | zcat | bgzip -c > 1240k.vcf.bgz
 ```
 
 **NOTE:** For larger EIGENSTRAT files, such as 1240k, this command will take ~45min to complete since EGGS is single threaded.
