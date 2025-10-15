@@ -55,6 +55,7 @@ OPTIONS:
                                         If a genotype is missing, then the ancestral is used. If multiallelic VCF site,
                                         then any alternative alleles are treated as derived.
     -v,--verbose                    Print summary statistics for missingness at the individual and locus level.
+                                        With -o, produce .ind.tsv and .loci.tsv files.
                                         Ignore other options. Only used with VCF input.
 ```
 
