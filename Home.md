@@ -77,7 +77,7 @@ We now display the functionality of EGGS with examples.
 eggs -e 1240k_public.geno,1240k_public.snp,1240k_public.ind | zcat | bgzip -c > 1240k.vcf.bgz
 ```
 
-**NOTE:** For larger EIGENSTRAT files, such as 1240k, this command will take ~45min to complete since EGGS is single threaded.
+**NOTE:** For larger EIGENSTRAT files, such as 1240k, this command will take ~45min to complete since EGGS is single threaded. We purposely compress this with bgzip for indexing, and later, extracting samples.
 
 #### Unphase Genotypes
 ```
