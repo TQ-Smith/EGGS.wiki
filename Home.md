@@ -42,7 +42,7 @@ OPTIONS:
     -o,--out        STR             Basename to use for output files instead of stdout.
     -m,--mask       VCF             Filename of VCF to use as mask for missing genotypes.
     -b,--beta       VCF/STR         Calculate mu/sigma of missingness per site from VCF or supply as
-                                        values as "mu,sigma". Defines beta dsitribution for missingness.
+                                        values as "mu,sigma". Defines beta distribution for missingness.
     -r,--random     VCF             Calculates proportion of missing samples per site from VCF and uses that
                                         distribution to randomly introduce missing genotypes.
     -d,--deamin     STR             Two comma-seperated proportions "prob1,prob2" where prob1 is the probability
@@ -65,8 +65,8 @@ OPTIONS:
 
 ### Example Data
 
-The **examples/** directory contains three files: **missing.vcf.gz**, **neutral.vcf.gz**, and **neutral.ms.gz**. **missing.vcf.gz**
-contains missing genotypes. **neutral.vcf.gz** is a segment without missing genotypes. **neutral.ms.gz** contains 10 replicates of 200 haploid individuals in ms formatting.
+The **examples/** directory contains three files: **empirical.vcf.gz**, **sim.vcf.gz**, and **sim.ms.gz**. **empirical.vcf.gz**
+contains missing genotypes. **sim.vcf.gz** is a segment without missing genotypes. **sim.ms.gz** contains 10 replicates of 200 haploid individuals in ms formatting.
 
 ### Examples
 
@@ -81,65 +81,65 @@ eggs -e 1240k_public.geno,1240k_public.snp,1240k_public.ind | zcat | bgzip -c > 
 
 #### Unphase Genotypes
 ```
-eggs -u < neutral.vcf.gz
+eggs -u < sim.vcf.gz
 ```
 
 #### Unpolarize Genotypes
 ```
-eggs -p < neutral.vcf.gz
+eggs -p < sim.vcf.gz
 ```
 
 #### Pseudohaploidize
 ```
-eggs -s < neutral.vcf.gz
+eggs -s < sim.vcf.gz
 ```
 
 #### Deamination
 ```
-eggs -d 0.7,0.05 < neutral.vcf.gz
+eggs -d 0.7,0.05 < sim.vcf.gz
 ```
 
 #### Missingness Statistics
 ```
-eggs -v < missing.vcf.gz
+eggs -v < empirical.vcf.gz
 ```
 
 #### Split Lineages
 ```
-eggs -a < neutral.vcf.gz
+eggs -a < sim.vcf.gz
 ```
 or
 ```
-eggs -a < neutral.ms.gz
+eggs -a < sim.ms.gz
 ```
 
 #### Convert to MS-style output
 ```
-eggs -x < neutral.vcf.gz
+eggs -x < sim.vcf.gz
 ```
 
 #### Random Missing Genotypes
 ```
-eggs -r missing.vcf.gz < neutral.vcf.gz
+eggs -r empirical.vcf.gz < sim.vcf.gz
 ```
 
 #### Beta Distribution Missing Genotypes
 ```
-eggs -b missing.vcf.gz < neutral.vcf.gz
+eggs -b empirical.vcf.gz < sim.vcf.gz
 ```
 or
 ```
-eggs -b 0.1,0.2 < neutral.vcf.gz
+eggs -b 0.1,0.2 < sim.vcf.gz
 ```
 
 #### Dispersal and Distribution (EGGS's Method)
 ```
-eggs -m missing.vcf.gz < neutral.vcf.gz
+eggs -m empirical.vcf.gz < sim.vcf.gz
 ```
 
 #### Make Replicates Look Like aDNA
 ```
-eggs -b 0.1,0.2 -u -p -d 0.7,0.05 -s < neutral.ms.gz
+eggs -b 0.1,0.2 -u -p -d 0.7,0.05 -s < sim.ms.gz
 ```
 
 ## Citation
