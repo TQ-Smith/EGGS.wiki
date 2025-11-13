@@ -57,6 +57,7 @@ OPTIONS:
     -v,--verbose                    Print summary statistics for missingness at the individual and locus level.
                                         With -o, produce .ind.tsv and .loci.tsv files.
                                         Ignore other options. Only used with VCF input.
+    -k,--keep                       Keep INFO tags in header and in VCF records.
 ```
 
 ## Functionality
