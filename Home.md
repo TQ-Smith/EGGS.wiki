@@ -21,6 +21,7 @@ The compiled executable will be in the **bin/** directory.
 ## Options
 
 ```
+
 EGGS v1.0
 ---------
 
@@ -30,31 +31,34 @@ The Pennsylvania State University
 
 Usage: eggs [OPTIONS]
 
-Reads from stdin, and unless -o is provided, writes to stdout.
+Reads from stdin and writes to stdout by default.
 OPTIONS:
     -h,--help                       Print help and exit.
     -e,--eigenstrat GENO,SNP,IND    Ignores all other options except -o. Reads in EIGENSTRAT/ANCESTRYMAP files
-                                        and outputs VCF equivalent. Assumes all sites have REF and ALT alleles.
-                                        No hash checking is performed as in ADMIXTOOLS.
+                                         and outputs VCF equivalent. Assumes all sites have REF and ALT alleles.
+                                         No hash checking is performed as in ADMIXTOOLS.
     -u,--unphase                    Left and right genotypes are swapped with a probability of 0.5
     -p,--unpolarize                 Biallelic site alleles swapped with a probability of 0.5
     -s,--pseudohap                  Pseudohaploidize all samples. Automatically removes phase.
+    -g,--seqerr     DOUBLE          Simulate next-generation sequencing error. For biallelic sites, switch allele
+                                         to other allele with probability DOUBLE. Ignored when -d or -s is used.
     -o,--out        STR             Basename to use for output files instead of stdout.
-    -m,--mask       VCF             Filename of VCF to use as mask for missing genotypes.
+    -m,--mask       VCF             Filename to use as mask for missing genotypes.
+                                         Number of records must be greater than input.
     -b,--beta       VCF/STR         Calculate mu/sigma of missingness per site from VCF or supply as
                                         values as "mu,sigma". Defines beta distribution for missingness.
-    -r,--random     VCF             Calculates proportion of missing samples per site from VCF and uses that
+    -r,--random     VCF             Calculates proportion of missing samples per site from file and uses that
                                         distribution to randomly introduce missing genotypes.
     -d,--deamin     STR             Two comma-seperated proportions "prob1,prob2" where prob1 is the probability
                                         the site is a transition and prob2 is the probability of deamination.
     -l,--length     INT             Only used with ms-style input. Sets length of segment in base-pairs.
                                         Default 1,000,000 base-pairs if not provided or invalid.
-    -a,--hap                        For VCF input, split diploid to seperate samples.
-                                        Cannot use with -x option.
+    -a,--hap                        Split diploid to seperate samples.
+                                        For ms-style input, lineages are their own sample in VCF output.
     -x,--ms                         Output ms-style replicates. Cannot use missing data options.
                                         If a genotype is missing, then the ancestral is used. If multiallelic VCF site,
                                         then any alternative alleles are treated as derived.
-    -v,--verbose                    Print summary statistics for missingness at the individual and locus level.
+    -t,--stats                      Print summary statistics for missingness at the individual and locus level.
                                         With -o, produce .ind.tsv and .loci.tsv files.
                                         Ignore other options. Only used with VCF input.
     -k,--keep                       Keep INFO tags in header and in VCF records.
