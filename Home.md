@@ -85,31 +85,37 @@ eggs -e 1240k_public.geno,1240k_public.snp,1240k_public.ind | zcat | bgzip -c > 
 **NOTE:** For larger EIGENSTRAT files, such as 1240k, this command will take ~45min to complete since EGGS is single threaded. We purposely compress this with bgzip for indexing, and later, extracting samples.
 
 #### Unphase Genotypes
+With 50% probability, swap the left and right allele for each sample.
 ```
 eggs -u < sim.vcf.gz
 ```
 
 #### Unpolarize Genotypes
+With 50% probability at each site, swap the ancestral '0' allele with the derived allele '1'.
 ```
 eggs -p < sim.vcf.gz
 ```
 
 #### Pseudohaploidize
+At all sites, for each heterozygous sample, make the sample '0/0' or '1/1' with equal probability.
 ```
 eggs -s < sim.vcf.gz
 ```
 
 #### Deamination
+We treat each site as a transition with probability of 0.7, and then, each reference allele deaminates to the alternative allele with probability 0.05.
 ```
 eggs -d 0.7,0.05 < sim.vcf.gz
 ```
 
 #### Missingness Statistics
+Print summary statistics for './.' at the individual and locus level.
 ```
-eggs -v < empirical.vcf.gz
+eggs -t < empirical.vcf.gz
 ```
 
 #### Split Lineages
+For ms-style input, each lineage becomes a sample in the resulting VCF. For VCF input, the diploid samples are split to separate samples.
 ```
 eggs -a < sim.vcf.gz
 ```
@@ -119,16 +125,19 @@ eggs -a < sim.ms.gz
 ```
 
 #### Convert to MS-style output
+If a genotype is missing, then the ancestral is used. If multiallelic VCF site, then any alternative alleles are treated as derived ('1').
 ```
 eggs -x < sim.vcf.gz
 ```
 
 #### Random Missing Genotypes
+Introduce missing sites for each sample ('./.') according to the empirical distribution captured in empirical.vcf.gz.
 ```
 eggs -r empirical.vcf.gz < sim.vcf.gz
 ```
 
 #### Beta Distribution Missing Genotypes
+Introduce missing sites for each sample ('./.') according to the beta-distribution parameterized by empirical.vcf.gz. Mean number of missing samples and standard deviation per site is calculated for you when a file is supplied. The calculated values appear in the header. You can also explicitly supply the mean,std-dev.
 ```
 eggs -b empirical.vcf.gz < sim.vcf.gz
 ```
@@ -138,11 +147,13 @@ eggs -b 0.1,0.2 < sim.vcf.gz
 ```
 
 #### Dispersal and Distribution (EGGS's Method)
+See the manuscript for EGGS's method. 
 ```
 eggs -m empirical.vcf.gz < sim.vcf.gz
 ```
 
 #### Make Replicates Look Like aDNA
+We can make many simulated replicates into separate VCF files that contain error seen in aDNA. Here, we introduce missing data according to a beta distribution, unphase the sample, unpolarize the sites, introduce deamination, and pseudohaploidize each sample. 
 ```
 eggs -b 0.1,0.2 -u -p -d 0.7,0.05 -s < sim.ms.gz
 ```
