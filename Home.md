@@ -40,6 +40,7 @@ OPTIONS:
     -u,--unphase                    Left and right genotypes are swapped with a probability of 0.5
     -p,--unpolarize                 Biallelic site alleles swapped with a probability of 0.5
     -s,--pseudohap                  Pseudohaploidize all samples. Automatically removes phase.
+                                         When one allele is present for a sample, that allele is used.
     -g,--seqerr     DOUBLE          Simulate next-generation sequencing error. For biallelic sites, switch allele
                                          to other allele with probability DOUBLE. Ignored when -d or -s is used.
     -o,--out        STR             Basename to use for output files instead of stdout.
