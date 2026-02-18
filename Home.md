@@ -153,6 +153,12 @@ See the manuscript for EGGS's method.
 eggs -m empirical.vcf.gz < sim.vcf.gz
 ```
 
+#### Convert ms-style to VCF
+Split ms-replicates to separate VCF files with a segment of 1Mb.
+```
+eggs -l 1000000 < sim.ms.gz
+```
+
 #### Make Replicates Look Like aDNA
 We can make many simulated replicates into separate VCF files that contain error seen in aDNA. Here, we introduce missing data according to a beta distribution, unphase the sample, unpolarize the sites, introduce deamination, and pseudohaploidize each sample. 
 ```
