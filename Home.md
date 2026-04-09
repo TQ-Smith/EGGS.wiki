@@ -38,7 +38,7 @@ OPTIONS:
                                          and outputs VCF equivalent. Assumes all sites have REF and ALT alleles.
                                          No hash checking is performed as in ADMIXTOOLS.
     -u,--unphase                    Left and right genotypes are swapped with a probability of 0.5
-    -p,--unpolarize                 Biallelic site alleles swapped with a probability of 0.5
+    -p,--unpolarize                 For each biallelic site, alleles are swapped with supplied probability.
     -s,--pseudohap                  Pseudohaploidize all samples. Automatically removes phase.
                                          When one allele is present for a sample, that allele is used.
     -g,--seqerr     DOUBLE          Simulate next-generation sequencing error. For biallelic sites, switch allele
@@ -54,7 +54,7 @@ OPTIONS:
                                         the site is a transition and prob2 is the probability of deamination.
     -l,--length     INT             Only used with ms-style input. Sets length of segment in base-pairs.
                                         Default 1,000,000 base-pairs if not provided or invalid.
-    -a,--hap                        Split diploid to seperate samples.
+    -a,--hap                        Split diploid to separate samples.
                                         For ms-style input, lineages are their own sample in VCF output.
     -x,--ms                         Output ms-style replicates. Cannot use missing data options.
                                         If a genotype is missing, then the ancestral is used. If multiallelic VCF site,
