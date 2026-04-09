@@ -38,7 +38,7 @@ OPTIONS:
                                          and outputs VCF equivalent. Assumes all sites have REF and ALT alleles.
                                          No hash checking is performed as in ADMIXTOOLS.
     -u,--unphase                    Left and right genotypes are swapped with a probability of 0.5
-    -p,--unpolarize                 For each biallelic site, alleles are swapped with supplied probability.
+    -p,--unpolarize DOUBLE          For each biallelic site, alleles are swapped with supplied probability.
     -s,--pseudohap                  Pseudohaploidize all samples. Automatically removes phase.
                                          When one allele is present for a sample, that allele is used.
     -g,--seqerr     DOUBLE          Simulate next-generation sequencing error. For biallelic sites, switch allele
@@ -94,7 +94,7 @@ eggs -u < sim.vcf.gz
 #### Unpolarize Genotypes
 With 50% probability at each site, swap the ancestral '0' allele with the derived allele '1'.
 ```
-eggs -p < sim.vcf.gz
+eggs -p 0.5 < sim.vcf.gz
 ```
 
 #### Pseudohaploidize
