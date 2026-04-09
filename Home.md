@@ -74,6 +74,11 @@ OPTIONS:
 The **examples/** directory contains three files: **empirical.vcf.gz**, **sim.vcf.gz**, and **sim.ms.gz**. **empirical.vcf.gz**
 contains missing genotypes. **sim.vcf.gz** is a segment without missing genotypes. **sim.ms.gz** contains 10 replicates of 200 haploid individuals in ms formatting.
 
+We include a script **test.sh** which runs the commands described below.
+```
+bash test.sh
+```
+
 ### Examples
 
 We now display the functionality of EGGS with examples.
