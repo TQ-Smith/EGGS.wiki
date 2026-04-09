@@ -162,7 +162,7 @@ eggs -l 1000000 < sim.ms.gz
 #### Make Replicates Look Like aDNA
 We can make many simulated replicates into separate VCF files that contain error seen in aDNA. Here, we introduce missing data according to a beta distribution, unphase the sample, unpolarize the sites, introduce deamination, and pseudohaploidize each sample. 
 ```
-eggs -b 0.1,0.2 -u -p -d 0.7,0.05 -s < sim.ms.gz
+eggs -b 0.1,0.2 -u -p 0.5 -d 0.7,0.05 -s < sim.ms.gz
 ```
 
 ## Citation
