@@ -109,6 +109,12 @@ We treat each site as a transition with probability of 0.7, and then, each refer
 eggs -d 0.7,0.05 < sim.vcf.gz
 ```
 
+#### Sequencing Error
+For each biallelic site, swap the state of each called allele with a probability of 0.001.
+```
+eggs -g 0.001 < sim.vcf.gz
+```
+
 #### Missingness Statistics
 Print summary statistics for './.' at the individual and locus level.
 ```
