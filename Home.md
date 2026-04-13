@@ -21,9 +21,8 @@ The compiled executable will be in the **bin/** directory.
 ## Options
 
 ```
-
-EGGS v1.0
----------
+EGGS v1.0.0
+-----------
 
 Written by T. Quinn Smith
 Principal Investigator: Zachary A. Szpiech
@@ -37,7 +36,8 @@ OPTIONS:
     -e,--eigenstrat GENO,SNP,IND    Ignores all other options except -o. Reads in EIGENSTRAT/ANCESTRYMAP files
                                          and outputs VCF equivalent. Assumes all sites have REF and ALT alleles.
                                          No hash checking is performed as in ADMIXTOOLS.
-    -u,--unphase                    Left and right genotypes are swapped with a probability of 0.5
+    -u,--unphase    1,2             For 1, left and right alleles are swapped with a probability of 0.5
+                                         For 2, left and right alleles are placed in ascending order.
     -p,--unpolarize DOUBLE          For each biallelic site, alleles are swapped with supplied probability.
     -s,--pseudohap                  Pseudohaploidize all samples. Automatically removes phase.
                                          When one allele is present for a sample, that allele is used.
@@ -93,7 +93,7 @@ eggs -e 1240k_public.geno,1240k_public.snp,1240k_public.ind | zcat | bgzip -c > 
 #### Unphase Genotypes
 With 50% probability, swap the left and right allele for each sample.
 ```
-eggs -u < sim.vcf.gz
+eggs -u 1 < sim.vcf.gz
 ```
 
 #### Unpolarize Genotypes
@@ -173,7 +173,7 @@ eggs -l 1000000 < sim.ms.gz
 #### Make Replicates Look Like aDNA
 We can make many simulated replicates into separate VCF files that contain error seen in aDNA. Here, we introduce missing data according to a beta distribution, unphase the sample, unpolarize the sites, introduce deamination, and pseudohaploidize each sample. 
 ```
-eggs -b 0.1,0.2 -u -p 0.5 -d 0.7,0.05 -s < sim.ms.gz
+eggs -b 0.1,0.2 -u 1 -p 0.5 -d 0.7,0.05 -s < sim.ms.gz
 ```
 
 ## Citation
