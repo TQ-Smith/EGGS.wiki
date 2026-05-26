@@ -13,7 +13,7 @@ Precompiled executables are found in the **bin/** directory of the git repo.
 ### Building on MacOS and Linux
 
 ```
-make
+make CC="gcc" CFLAGS="-c -Wall -g -I lib" LFLAGS="-g -o"
 ```
 
 The compiled executable will be in the **bin/** directory.
