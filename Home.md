@@ -6,6 +6,13 @@ Principal Investigator: Zachary A. Szpiech
 
 The Pennsylvania State University
 
+### Install with Conda
+
+```
+conda install bioconda::eggs
+eggs -h
+```
+
 ## Building
 
 Precompiled executables are found in the **bin/** directory of the git repo.
