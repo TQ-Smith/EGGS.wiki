@@ -6,7 +6,7 @@ Principal Investigator: Zachary A. Szpiech
 
 The Pennsylvania State University
 
-### Install with Conda
+## Install with Conda
 
 ```
 conda install bioconda::eggs
